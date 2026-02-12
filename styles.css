@@ -1,0 +1,97 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #152238;
+  background: #f4f7fb;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  margin-bottom: 4px;
+}
+
+.lead {
+  margin-top: 0;
+  color: #41556d;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d5deea;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 18px;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #5a6a7f;
+}
+
+.status {
+  margin-top: 10px;
+  padding: 10px;
+  background: #edf3ff;
+  border: 1px solid #c7dafd;
+  border-radius: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+select,
+button,
+input[type='file'] {
+  font: inherit;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #b9c9de;
+}
+
+button {
+  margin-top: 14px;
+  background: #1148d7;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #103eb8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 9px;
+  border-bottom: 1px solid #dce6f2;
+}
+
+.summary-list {
+  margin: 0;
+  padding-left: 18px;
+}
