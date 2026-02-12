@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Tendency Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>American Football Tendency Generator</h1>
+      <p class="lead">
+        Upload a HUDL-exported spreadsheet (CSV) and generate down-distance-field-position tendencies for game planning.
+      </p>
+
+      <section class="card">
+        <h2>1) Upload Spreadsheet</h2>
+        <input id="fileInput" type="file" accept=".csv,text/csv" />
+        <p class="hint">
+          Expected columns (flexible naming): down, distance, yard line / field position, play type, yards gained.
+        </p>
+        <div id="status" class="status">No file loaded.</div>
+      </section>
+
+      <section class="card filters">
+        <h2>2) Analyze Situation</h2>
+        <div class="grid">
+          <label>
+            Down
+            <select id="downFilter">
+              <option value="">Any</option>
+              <option value="1">1st</option>
+              <option value="2">2nd</option>
+              <option value="3">3rd</option>
+              <option value="4">4th</option>
+            </select>
+          </label>
+
+          <label>
+            Distance
+            <select id="distanceFilter">
+              <option value="">Any</option>
+              <option value="short">Short (1-3)</option>
+              <option value="medium">Medium (4-7)</option>
+              <option value="long">Long (8+)</option>
+            </select>
+          </label>
+
+          <label>
+            Field Position
+            <select id="fieldFilter">
+              <option value="">Any</option>
+              <option value="coming-out">Coming Out (own 1-20)</option>
+              <option value="between-20s">Between 20s</option>
+              <option value="high-red-zone">High Red Zone (opponent 20-11)</option>
+              <option value="low-red-zone">Low Red Zone (opponent 10-1)</option>
+            </select>
+          </label>
+        </div>
+        <button id="analyzeBtn">Generate Tendencies</button>
+      </section>
+
+      <section class="card">
+        <h2>3) Results</h2>
+        <div id="summary"></div>
+        <table id="resultTable" hidden>
+          <thead>
+            <tr>
+              <th>Play Type</th>
+              <th>Count</th>
+              <th>Tendency %</th>
+              <th>Avg Yards</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
